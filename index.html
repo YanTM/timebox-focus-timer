@@ -1,0 +1,241 @@
+<!doctype html>
+<!-- Modified 2026-12-01 for Timebox: task-based Soft/Hard sessions and Review replace the original fixed work/break timer. Upstream attribution and license are retained in NOTICE and LICENSE. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Timebox Focus Timer</title>
+  <style>
+    :root{color-scheme:dark;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:#9f2b2c;color:#fff;font-size:16px;font-feature-settings:"kern" 1,"liga" 1}
+    *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;min-width:280px;padding:clamp(15px,4vw,30px);background:radial-gradient(circle at 7% 4%,rgba(255,255,255,.055),transparent 34%),linear-gradient(135deg,#9f2b2c,#8b1e1f);line-height:1.55}button,input{font:inherit}button{cursor:pointer}button,a,input{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:4px}button:disabled{opacity:.42;cursor:default}a{color:#fff;text-underline-offset:4px}h1,h2,p{margin:0}h1,h2{font-weight:900;letter-spacing:-.04em;line-height:1.15}.tb-timer{width:min(100%,760px);margin:0 auto}.tb-header{display:flex;align-items:center;gap:14px;padding:0 0 22px}.tb-logo{flex:0 0 48px;width:48px;height:48px;display:grid;place-items:center;color:#fff}.tb-logo svg{display:block;width:100%;height:100%}.brand-ring-base{opacity:.32}.brand-ring-progress{stroke-dasharray:76 24;transform-origin:24px 27px}.tb-brand{font-size:18px;font-weight:900;letter-spacing:.05em;line-height:1;margin-bottom:6px}.tb-brand span{color:#ffd5d6}.tb-header h1{font-size:clamp(24px,4vw,31px)}.tb-demo-label{margin-left:auto;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);border-radius:999px;padding:7px 12px;font-size:14px;white-space:nowrap}.tb-panel{padding:clamp(20px,4vw,30px);border:1px solid rgba(255,255,255,.2);border-radius:24px;background:rgba(255,255,255,.08);box-shadow:0 22px 60px rgba(63,13,16,.2)}.tb-intro{color:rgba(255,255,255,.82);font-size:16px;margin-bottom:22px}.tb-setup-row{display:grid;grid-template-columns:minmax(0,1fr) 142px;gap:16px}.tb-field label{display:block;font-size:14px;font-weight:700;margin-bottom:7px}.tb-field input{display:block;width:100%;min-height:48px;border:1px solid rgba(83,37,41,.18);border-radius:10px;padding:11px 12px;background:#fffdfd;color:#352225;font-size:16px;line-height:1.4;color-scheme:light}.tb-field input[aria-invalid="true"]{outline:2px solid #ffb5b9;outline-offset:2px}.tb-field input:focus-visible{outline-color:#fff}.tb-field-help{font-size:14px;color:rgba(255,255,255,.78);margin-top:6px}.tb-modes{border:0;padding:0;margin:20px 0 0;min-width:0}.tb-modes legend{font-size:14px;font-weight:700;padding:0 0 8px}.tb-mode-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tb-mode-buttons button{min-height:45px;padding:10px 16px;border:1px solid rgba(255,255,255,.4);border-radius:10px;background:transparent;color:#fff;font-size:16px;font-weight:800}.tb-mode-buttons button[aria-pressed="true"]{background:#fff;color:#542326;border-color:#fff}.tb-mode-help{font-size:14px;color:rgba(255,255,255,.83);margin-top:11px;min-height:44px}.tb-button{min-height:48px;padding:11px 19px;border:1px solid rgba(255,255,255,.5);border-radius:11px;background:transparent;color:#fff;font-size:16px;line-height:1.4;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}.tb-button:not(:disabled):hover{background:rgba(255,255,255,.1)}.tb-button-primary{background:#fff;color:#542326;border-color:#fff;box-shadow:0 5px 16px rgba(63,13,16,.12)}.tb-button-primary:not(:disabled):hover{background:#fff1f0}.tb-start{width:100%;margin-top:18px}.tb-error{padding:12px 14px;margin-top:14px;border:1px solid #ffc2c6;border-radius:9px;background:rgba(75,8,15,.23);color:#fff;font-size:14px}.tb-error:empty{display:none}.tb-active-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:14px}.tb-active-top p{font-size:14px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.8)}.tb-mode-badge{font-size:14px;font-weight:800;padding:5px 11px;border:1px solid rgba(255,255,255,.22);border-radius:999px;background:rgba(255,255,255,.1)}.tb-active-task{font-size:clamp(21px,4vw,29px);text-align:center;overflow-wrap:anywhere;margin:14px auto 18px;max-width:600px}.tb-dial{position:relative;width:clamp(200px,34vw,252px);aspect-ratio:1;margin:18px auto 19px;display:grid;place-items:center}.tb-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.tb-ring circle{fill:none;stroke-width:5}.tb-ring-track{stroke:rgba(255,255,255,.19)}.tb-ring-value{stroke:#fff;stroke-linecap:round;stroke-dasharray:565.4867;stroke-dashoffset:0}.tb-timer-value{display:block;text-align:center;font-size:clamp(46px,9vw,67px);font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.055em;line-height:1}.tb-clock-label{display:block;text-align:center;font-size:14px;color:rgba(255,255,255,.8);margin-top:11px}.tb-live-metrics{display:grid;grid-template-columns:1fr 1fr;max-width:420px;margin:0 auto 19px;gap:16px;text-align:center}.tb-metric span{display:block;font-size:14px;color:rgba(255,255,255,.8);margin-bottom:5px}.tb-metric strong{display:block;font-size:24px;line-height:1.15;font-weight:900;letter-spacing:-.035em;font-variant-numeric:tabular-nums}.tb-controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tb-controls.tb-hard{grid-template-columns:1fr}.tb-status{margin:17px auto 0;max-width:600px;color:rgba(255,255,255,.85);font-size:14px;line-height:1.5;text-align:center;min-height:22px}.tb-review h2{font-size:25px;margin-bottom:13px}.tb-review-task{font-size:18px;font-weight:700;overflow-wrap:anywhere;margin-bottom:22px}.tb-review-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:18px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:13px;text-align:center}.tb-extension-note{font-size:14px;color:rgba(255,255,255,.82);margin-top:12px;line-height:1.5}.tb-outcomes{border:0;padding:0;margin:22px 0 0;min-width:0}.tb-outcomes legend{font-size:18px;font-weight:800;margin-bottom:12px;padding:0}.tb-outcome-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tb-outcome-buttons button{min-height:56px;padding:11px 9px;border:1px solid rgba(255,255,255,.4);border-radius:10px;background:transparent;color:#fff;font-size:14px;font-weight:800;line-height:1.4}.tb-outcome-buttons button[aria-pressed="true"]{border-color:#fff;background:#fff;color:#542326}.tb-review-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}.tb-review-actions.tb-hard{grid-template-columns:1fr}.tb-review-hint{font-size:14px;line-height:1.5;color:rgba(255,255,255,.84);margin-top:12px}.tb-sound-row{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:22px;padding-top:17px;border-top:1px solid rgba(255,255,255,.2)}.tb-sound-label{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;cursor:pointer}.tb-sound-label input{appearance:auto;accent-color:#fff;width:18px;height:18px;margin:0}.tb-test-sound{min-height:40px;padding:7px 10px;border:1px solid rgba(255,255,255,.28);border-radius:9px;background:transparent;color:#fff;font-size:14px;font-weight:700}.tb-sound-help{font-size:14px;color:rgba(255,255,255,.78);margin-top:10px;line-height:1.5}.tb-footer{padding:22px 0 0}.tb-footer-links{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px}.tb-footer-links>a:not(.tb-button){font-size:16px;font-weight:700}.tb-footer p{font-size:14px;line-height:1.6;color:rgba(255,255,255,.8);margin-top:13px}.tb-nojs{padding:16px;border:1px solid #fff;border-radius:10px;font-size:16px}
+    @media(max-width:480px){.tb-header{gap:10px}.tb-logo{width:42px;height:42px;flex-basis:42px}.tb-demo-label{display:none}.tb-setup-row{grid-template-columns:1fr}.tb-mode-help{min-height:0}.tb-review-metrics{gap:8px;padding:16px 8px}.tb-metric strong{font-size:21px}.tb-outcome-buttons{grid-template-columns:1fr}.tb-outcome-buttons button{min-height:45px}.tb-review-actions{grid-template-columns:1fr}.tb-footer-links{align-items:stretch;flex-direction:column;gap:16px}.tb-footer-links .tb-button{width:100%}.tb-sound-row{gap:10px}.tb-active-task{font-size:23px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="tb-timer" data-tb-focus-timer aria-label="Timebox Focus Timer">
+    <header class="tb-header">
+      <span class="tb-logo" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+          <path d="M19 4H29M24 4V8" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+          <path d="M37 11L40 14" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+          <circle class="brand-ring-base" cx="24" cy="27" r="16.5" stroke="currentColor" stroke-width="2.4"/>
+          <circle class="brand-ring-progress" cx="24" cy="27" r="16.5" pathLength="100" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+          <g><path d="M24 27V17" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M24 27L31 31" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></g>
+          <circle cx="24" cy="27" r="2.5" fill="currentColor"/><circle cx="35.5" cy="15.5" r="1.7" fill="currentColor"/>
+        </svg>
+      </span>
+      <div><p class="tb-brand">TIME<span>BOX</span></p><h1>Focus timer</h1></div><span class="tb-demo-label">Standalone timer</span>
+    </header>
+    <section class="tb-panel" aria-label="Timebox controls">
+      <form id="tb-setup" novalidate>
+        <p class="tb-intro">Choose one useful result. Give it a clear amount of time, then review what happened.</p>
+        <div class="tb-setup-row">
+          <div class="tb-field"><label for="tb-task">Task to focus on</label><input id="tb-task" name="task" type="text" maxlength="160" value="Draft the next useful section" placeholder="For example: outline five slides" aria-describedby="tb-task-help tb-setup-error"><p class="tb-field-help" id="tb-task-help">Write a result you can recognize as done.</p></div>
+          <div class="tb-field"><label for="tb-minutes">Planned minutes</label><input id="tb-minutes" name="minutes" type="number" min="1" max="480" step="1" value="25" inputmode="numeric" aria-describedby="tb-duration-help tb-setup-error"><p class="tb-field-help" id="tb-duration-help">1–480 minutes</p></div>
+        </div>
+        <fieldset class="tb-modes"><legend>Timebox mode</legend><div class="tb-mode-buttons"><button id="tb-soft" type="button" aria-pressed="true">Soft</button><button id="tb-hard" type="button" aria-pressed="false">Hard</button></div></fieldset>
+        <p class="tb-mode-help" id="tb-mode-help">Soft lets you pause. At zero, review the result and add five minutes if useful.</p>
+        <p class="tb-error" id="tb-setup-error" role="alert"></p>
+        <button class="tb-button tb-button-primary tb-start" id="tb-start" type="button">Start timebox</button>
+      </form>
+
+      <div id="tb-active" hidden>
+        <div class="tb-active-top"><p>Focus session</p><span class="tb-mode-badge" id="tb-mode-badge">SOFT</span></div>
+        <h2 class="tb-active-task" id="tb-active-task"></h2>
+        <div class="tb-dial">
+          <svg class="tb-ring" viewBox="0 0 200 200" aria-hidden="true"><circle class="tb-ring-track" r="90" cx="100" cy="100"/><circle class="tb-ring-value" id="tb-progress" r="90" cx="100" cy="100"/></svg>
+          <div><output class="tb-timer-value" id="tb-timer" role="timer" aria-live="off" aria-label="Time remaining">25:00</output><span class="tb-clock-label" id="tb-clock-label">IN PROGRESS</span></div>
+        </div>
+        <div class="tb-live-metrics"><div class="tb-metric"><span>Planned</span><strong id="tb-live-planned">25:00</strong></div><div class="tb-metric"><span>Focused</span><strong id="tb-live-focused">00:00</strong></div></div>
+        <div class="tb-controls" id="tb-controls"><button class="tb-button tb-button-primary" id="tb-pause" type="button">Pause</button><button class="tb-button" id="tb-finish" type="button">Finish</button></div>
+      </div>
+
+      <div class="tb-review" id="tb-review" hidden>
+        <h2>Review your timebox</h2><p class="tb-review-task" id="tb-review-task"></p>
+        <div class="tb-review-metrics"><div class="tb-metric"><span>Planned</span><strong id="tb-planned">25:00</strong></div><div class="tb-metric"><span>Focused</span><strong id="tb-focused">00:00</strong></div><div class="tb-metric"><span>Variance</span><strong id="tb-variance">−25:00</strong></div></div>
+        <p class="tb-extension-note" id="tb-extension-note">Focused time excludes pauses. Variance is focused time minus planned time.</p>
+        <fieldset class="tb-outcomes"><legend>How did it go?</legend><div class="tb-outcome-buttons"><button type="button" data-outcome="completed" aria-pressed="false">Completed</button><button type="button" data-outcome="partial" aria-pressed="false">Partially completed</button><button type="button" data-outcome="not_completed" aria-pressed="false">Not completed</button></div></fieldset>
+        <div class="tb-review-actions" id="tb-review-actions"><button class="tb-button" id="tb-extend" type="button">Add 5 min</button><button class="tb-button tb-button-primary" id="tb-next" type="button" disabled>Next timebox</button></div>
+        <p class="tb-review-hint" id="tb-review-hint">Choose an outcome before setting up your next timebox.</p>
+      </div>
+
+      <p class="tb-status" id="tb-status" role="status" aria-live="polite" aria-atomic="true">Ready when you are.</p>
+      <div class="tb-sound-row"><label class="tb-sound-label" for="tb-sound"><input id="tb-sound" type="checkbox" checked>Completion sound</label><button class="tb-test-sound" id="tb-test-sound" type="button">Test sound</button></div>
+      <p class="tb-sound-help" id="tb-sound-help">A short demo beep plays at zero. Keep this page open to hear it.</p>
+      <noscript><p class="tb-nojs">Enable JavaScript to use this interactive timer.</p></noscript>
+    </section>
+    <footer class="tb-footer"><div class="tb-footer-links"><a class="tb-button tb-button-primary" href="https://timeboxplanner.com/app/?utm_source=github_pages&amp;utm_medium=referral&amp;utm_campaign=tb_focus_timer" target="_blank" rel="noopener noreferrer">Open Timebox Planner</a><a href="https://sites.google.com/view/timebox-planner-guide/how-to-plan-your-day" target="_blank" rel="noopener noreferrer">Read the planning guide</a></div><p>Standalone practice timer. This page keeps the session only while it stays open; tasks and results are not sent to Timebox.</p></footer>
+    <script>
+      (() => {
+        'use strict';
+        /* TB_TIMER_CORE_BEGIN */
+        function createTimeboxTimer(now = () => Date.now()) {
+          const MINUTE = 60_000;
+          const EXTENSION = 5 * MINUTE;
+          const MAX_TOTAL = 1440 * MINUTE;
+          const outcomes = ['completed','partial','not_completed'];
+          let status = 'idle', task = '', mode = 'soft';
+          let initialPlannedMs = 25 * MINUTE, plannedMs = initialPlannedMs, extensionMs = 0;
+          let focusedMs = 0, segmentStartedAt = null, deadline = null, pausedRemainingMs = 0, outcome = null, endReason = null;
+          function timestamp() {
+            const value = Number(now());
+            if (!Number.isFinite(value)) throw new RangeError('The clock must return finite milliseconds.');
+            return value;
+          }
+          function liveFocused(at) {
+            return focusedMs + (status === 'running' && segmentStartedAt !== null && deadline !== null ? Math.max(0,Math.min(at,deadline)-segmentStartedAt) : 0);
+          }
+          function view(at) {
+            const focused = liveFocused(at);
+            const remaining = status === 'running' && deadline !== null ? Math.max(0,deadline-at) : status === 'paused' ? pausedRemainingMs : status === 'idle' ? plannedMs : 0;
+            return Object.freeze({status,task,mode,initialPlannedMs,plannedMs,extensionMs,focusedMs:focused,remainingMs:remaining,varianceMs:focused-plannedMs,outcome,endReason,deadline,canPause:status==='running'&&mode==='soft',canExtend:status==='review'&&mode==='soft'&&Number.isSafeInteger(plannedMs+EXTENSION)&&plannedMs+EXTENSION<=MAX_TOTAL,canNext:status==='review'&&outcomes.includes(outcome)});
+          }
+          function settle(at) {
+            if (status === 'running' && deadline !== null && at >= deadline) {
+              focusedMs = liveFocused(deadline);
+              status = 'review';segmentStartedAt = null;deadline = null;pausedRemainingMs = 0;endReason = 'expired';outcome = null;
+            }
+          }
+          function snapshot() {return view(timestamp());}
+          function tick() {const at=timestamp();settle(at);return view(at);}
+          function start(config = {}) {
+            if (status !== 'idle') return tick();
+            if (!config || typeof config !== 'object') throw new RangeError('Choose a task, duration, and mode.');
+            const nextTask = typeof config.task === 'string' ? config.task.trim() : '';
+            const minutes = Number(config.minutes);
+            const nextMode = config.mode === undefined ? 'soft' : config.mode;
+            if (!nextTask || nextTask.length>160) throw new RangeError('Write a task result using 1–160 characters.');
+            if (!Number.isInteger(minutes) || minutes<1 || minutes>480) throw new RangeError('Choose a whole number from 1 to 480 minutes.');
+            if (nextMode!=='soft'&&nextMode!=='hard') throw new RangeError('Choose Soft or Hard mode.');
+            const at=timestamp();task=nextTask;mode=nextMode;initialPlannedMs=minutes*MINUTE;plannedMs=initialPlannedMs;extensionMs=0;focusedMs=0;pausedRemainingMs=0;outcome=null;endReason=null;status='running';segmentStartedAt=at;deadline=at+plannedMs;
+            return view(at);
+          }
+          function pause() {
+            const at=timestamp();settle(at);
+            if (status==='running'&&mode==='soft') {pausedRemainingMs=Math.max(0,deadline-at);focusedMs=liveFocused(at);status='paused';segmentStartedAt=null;deadline=null;}
+            return view(at);
+          }
+          function resume() {
+            const at=timestamp();settle(at);
+            if (status==='paused'&&mode==='soft') {status='running';segmentStartedAt=at;deadline=at+pausedRemainingMs;pausedRemainingMs=0;}
+            return view(at);
+          }
+          function finish() {
+            const at=timestamp();settle(at);
+            if (status==='running'||status==='paused') {focusedMs=liveFocused(at);status='review';segmentStartedAt=null;deadline=null;pausedRemainingMs=0;outcome=null;endReason='finished_early';}
+            return view(at);
+          }
+          function extend() {
+            const at=timestamp();settle(at);
+            if (status==='review'&&mode==='soft'&&Number.isSafeInteger(plannedMs+EXTENSION)&&plannedMs+EXTENSION<=MAX_TOTAL) {plannedMs+=EXTENSION;extensionMs+=EXTENSION;status='running';segmentStartedAt=at;deadline=at+EXTENSION;pausedRemainingMs=0;outcome=null;endReason=null;}
+            return view(at);
+          }
+          function chooseOutcome(value) {
+            const at=timestamp();settle(at);
+            if (status==='review'&&outcomes.includes(value)) outcome=value;
+            return view(at);
+          }
+          function next() {
+            const at=timestamp();settle(at);
+            if (status==='review'&&outcomes.includes(outcome)) {status='idle';plannedMs=initialPlannedMs;extensionMs=0;focusedMs=0;segmentStartedAt=null;deadline=null;pausedRemainingMs=0;outcome=null;endReason=null;}
+            return view(at);
+          }
+          return Object.freeze({start,pause,resume,finish,extend,chooseOutcome,next,snapshot,tick});
+        }
+        /* TB_TIMER_CORE_END */
+
+        const script=document.currentScript;
+        const root=script&&script.closest('[data-tb-focus-timer]');
+        if (!root||root.dataset.tbTimerBound==='true') return;
+        root.dataset.tbTimerBound='true';
+        const $=id=>root.querySelector('#'+id);
+        const setup=$('tb-setup'),active=$('tb-active'),review=$('tb-review'),taskInput=$('tb-task'),minutesInput=$('tb-minutes');
+        const startButton=$('tb-start'),pauseButton=$('tb-pause'),finishButton=$('tb-finish'),extendButton=$('tb-extend'),nextButton=$('tb-next');
+        const softButton=$('tb-soft'),hardButton=$('tb-hard'),soundToggle=$('tb-sound'),soundHelp=$('tb-sound-help'),statusLabel=$('tb-status');
+        const outcomeButtons=Array.from(root.querySelectorAll('[data-outcome]'));
+        const timer=createTimeboxTimer();
+        const circumference=2*Math.PI*90;
+        let selectedMode='soft',interval=null,audio=null,disposed=false,previousState=timer.snapshot();
+        const listeners=[];
+        function on(target,event,handler) {target.addEventListener(event,handler);listeners.push(()=>target.removeEventListener(event,handler));}
+        function format(ms,roundUp=false) {const seconds=Math.max(0,roundUp?Math.ceil(ms/1000):Math.floor(ms/1000));return String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');}
+        function signedTime(ms) {return (ms>0?'+':ms<0?'−':'')+format(Math.abs(ms));}
+        async function unlockSound() {
+          const Audio=window.AudioContext||window.webkitAudioContext;
+          if (!Audio||disposed) return false;
+          try {if(!audio) audio=new Audio();if(audio.state==='suspended') await audio.resume();return audio.state==='running';}catch(_){return false;}
+        }
+        function beep() {
+          if (!soundToggle.checked||!audio||audio.state!=='running'||disposed) return false;
+          try {const oscillator=audio.createOscillator(),gain=audio.createGain(),at=audio.currentTime;oscillator.type='sine';oscillator.frequency.setValueAtTime(880,at);gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(.16,at+.015);gain.gain.setValueAtTime(.16,at+.14);gain.gain.exponentialRampToValueAtTime(.0001,at+.28);oscillator.connect(gain);gain.connect(audio.destination);oscillator.onended=()=>{oscillator.disconnect();gain.disconnect();};oscillator.start(at);oscillator.stop(at+.3);return true;}catch(_){return false;}
+        }
+        function dispose() {
+          if(disposed)return;disposed=true;
+          if(interval!==null)clearInterval(interval);interval=null;
+          listeners.splice(0).forEach(remove=>remove());
+          if(audio&&audio.state!=='closed')audio.close().catch(()=>{});
+        }
+        function statusText(state) {
+          if(state.status==='idle')return 'Ready when you are.';
+          if(state.status==='paused')return 'Paused. Focused time stays still until you resume.';
+          if(state.status==='running')return state.extensionMs>0?'Five more minutes of focus. Your original plan is kept in Review.':state.mode==='hard'?'Hard mode: a fixed ending. Finish early if you need to review.':'Focus on the result you chose. Pause if you need to.';
+          return state.endReason==='expired'?'Timebox finished. Review the result before choosing what comes next.':'Session ended early. Record what you achieved and choose the next step.';
+        }
+        function render(state) {
+          const idle=state.status==='idle',inFocus=state.status==='running'||state.status==='paused',inReview=state.status==='review';
+          setup.hidden=!idle;active.hidden=!inFocus;review.hidden=!inReview;
+          taskInput.disabled=!idle;minutesInput.disabled=!idle;startButton.disabled=!idle;softButton.disabled=!idle;hardButton.disabled=!idle;
+          softButton.setAttribute('aria-pressed',String(selectedMode==='soft'));hardButton.setAttribute('aria-pressed',String(selectedMode==='hard'));
+          $('tb-mode-help').textContent=selectedMode==='soft'?'Soft lets you pause. At zero, review the result and add five minutes if useful.':'Hard keeps a fixed ending with no pause or extension. You can finish early and review.';
+          $('tb-active-task').textContent=state.task;$('tb-review-task').textContent=state.task;$('tb-mode-badge').textContent=state.mode.toUpperCase();
+          $('tb-timer').textContent=format(state.remainingMs,true);$('tb-clock-label').textContent=state.status==='paused'?'PAUSED':'IN PROGRESS';
+          $('tb-progress').style.strokeDasharray=String(circumference);$('tb-progress').style.strokeDashoffset=String(circumference*(1-Math.max(0,Math.min(1,state.remainingMs/Math.max(1,state.plannedMs)))));
+          $('tb-live-planned').textContent=format(state.plannedMs);$('tb-live-focused').textContent=format(state.focusedMs);
+          pauseButton.hidden=state.mode==='hard';pauseButton.disabled=!inFocus;pauseButton.textContent=state.status==='paused'?'Resume':'Pause';finishButton.disabled=!inFocus;$('tb-controls').classList.toggle('tb-hard',state.mode==='hard');
+          const displayedVarianceMs=(Math.floor(state.focusedMs/1000)-Math.floor(state.plannedMs/1000))*1000;
+          $('tb-planned').textContent=format(state.plannedMs);$('tb-focused').textContent=format(state.focusedMs);$('tb-variance').textContent=signedTime(displayedVarianceMs);
+          $('tb-extension-note').textContent=state.extensionMs>0?'Planned includes '+format(state.extensionMs)+' added to the original '+format(state.initialPlannedMs)+'. Focused time excludes pauses and time spent in Review.':'Focused time excludes pauses. Variance is focused time minus planned time.';
+          outcomeButtons.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.outcome===state.outcome)));
+          extendButton.hidden=state.mode==='hard';extendButton.disabled=!state.canExtend;nextButton.disabled=!state.canNext;$('tb-review-actions').classList.toggle('tb-hard',state.mode==='hard');
+          $('tb-review-hint').textContent=!state.canNext?'Choose an outcome before setting up your next timebox.':state.outcome==='completed'?'Outcome chosen. Set up another timebox when you are ready.':'Outcome chosen. Make the next step smaller, allow more time, or choose another priority.';
+          if(inReview&&state.mode==='soft'&&!state.canExtend)$('tb-review-hint').textContent+=' This demo has a 24-hour total session limit.';
+          const message=statusText(state);if(statusLabel.textContent!==message)statusLabel.textContent=message;
+        }
+        function apply(state) {
+          if(disposed)return;
+          if(!root.isConnected){dispose();return;}
+          const justExpired=previousState.status!=='review'&&state.status==='review'&&state.endReason==='expired';
+          previousState=state;
+          if(justExpired)beep();
+          render(state);
+          if(state.status==='running'&&interval===null)interval=setInterval(()=>apply(timer.tick()),250);
+          if(state.status!=='running'&&interval!==null){clearInterval(interval);interval=null;}
+        }
+        function catchUp(){apply(timer.tick());}
+        function startSession() {
+          if(timer.snapshot().status!=='idle')return;
+          $('tb-setup-error').textContent='';taskInput.removeAttribute('aria-invalid');minutesInput.removeAttribute('aria-invalid');
+          try {const state=timer.start({task:taskInput.value,minutes:Number(minutesInput.value),mode:selectedMode});void unlockSound();apply(state);}
+          catch(error){$('tb-setup-error').textContent=error.message||'Check the task and planned duration.';if(!taskInput.value.trim())taskInput.setAttribute('aria-invalid','true');else minutesInput.setAttribute('aria-invalid','true');}
+        }
+        on(startButton,'click',startSession);
+        on(setup,'submit',event=>event.preventDefault());
+        function startFromInput(event) {if(event.key==='Enter'&&!event.isComposing){event.preventDefault();if(!event.repeat)startSession();}}
+        on(taskInput,'keydown',startFromInput);on(minutesInput,'keydown',startFromInput);
+        on(softButton,'click',()=>{selectedMode='soft';render(timer.snapshot());});on(hardButton,'click',()=>{selectedMode='hard';render(timer.snapshot());});
+        on(pauseButton,'click',()=>apply(timer.snapshot().status==='paused'?timer.resume():timer.pause()));
+        on(finishButton,'click',()=>apply(timer.finish()));
+        on(extendButton,'click',()=>{void unlockSound();apply(timer.extend());});
+        outcomeButtons.forEach(button=>on(button,'click',()=>apply(timer.chooseOutcome(button.dataset.outcome))));
+        on(nextButton,'click',()=>{apply(timer.next());if(timer.snapshot().status==='idle'){selectedMode=timer.snapshot().mode;render(timer.snapshot());taskInput.focus();}});
+        on(soundToggle,'change',()=>{soundHelp.textContent=soundToggle.checked?'A short demo beep plays at zero. Keep this page open to hear it.':'Completion sound is off. The visual Review still appears at zero.';if(soundToggle.checked)void unlockSound();});
+        on($('tb-test-sound'),'click',async()=>{if(!soundToggle.checked){soundHelp.textContent='Enable completion sound to test the demo beep.';return;}const ready=await unlockSound();if(disposed)return;soundHelp.textContent=ready&&beep()?'Demo beep played. Sound also plays when a timebox reaches zero.':'Sound is unavailable in this browser context. The visual Review still works.';});
+        on(document,'visibilitychange',catchUp);on(window,'pageshow',catchUp);on(window,'focus',catchUp);on(window,'pagehide',event=>{if(!event.persisted)dispose();});
+        apply(timer.snapshot());
+      })();
+    </script>
+  </main>
+</body>
+</html>
